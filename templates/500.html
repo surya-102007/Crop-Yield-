@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Application Error{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <div class="card" style="max-width: 650px; margin: 60px auto; text-align: center; padding: 45px;">
+
+        <div style="font-size: 55px;">🌾</div>
+
+        <h1>Something went wrong</h1>
+
+        <p>
+            The application encountered an unexpected error.
+            Please return to the home page and try again.
+        </p>
+
+        <a href="{{ url_for('index') }}" class="header-cta" style="display: inline-block; margin-top: 20px;">
+            Return to Home
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

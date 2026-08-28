@@ -1,0 +1,1656 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard - Crop Yield Prediction System
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================================
+     DASHBOARD HEADER
+========================================================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="page-header-content">
+
+            <div class="page-header-badge">
+                <span class="pulse-dot"></span>
+                PROJECT DASHBOARD
+            </div>
+
+            <h1>
+                Crop Yield Prediction
+                <span>Dashboard</span>
+            </h1>
+
+            <p>
+                A complete overview of the agricultural dataset,
+                preprocessing, exploratory analysis, machine learning
+                models, evaluation and crop yield prediction.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LIVE PROJECT STATISTICS
+     (rows / columns / missing_values / target_* / trained_models
+     are computed by app.py's dashboard() route from the actual
+     dataset and model files on disk - not hard-coded.)
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="stat-grid">
+
+            <div class="stat-card">
+                <h3>{{ "{:,}".format(rows) }}</h3>
+                <p>Dataset Rows</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ columns }}</h3>
+                <p>Dataset Columns</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ missing_values }}</h3>
+                <p>Missing Values</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ trained_models }}/4</h3>
+                <p>Trained Models</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ target_mean }}</h3>
+                <p>Avg. {{ target_column }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ numeric_columns }}</h3>
+                <p>Numeric Features</p>
+            </div>
+
+        </div>
+
+        <p class="dataset-source-note">
+            Source dataset: <strong>{{ dataset_name }}</strong>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECT OVERVIEW
+========================================================= -->
+
+<section class="section dashboard-overview">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+                <span></span>
+                PROJECT OVERVIEW
+            </div>
+
+            <h2>
+                Smart Agriculture
+                <span>Through Machine Learning</span>
+            </h2>
+
+            <p>
+                Explore the complete workflow used to transform
+                agricultural data into meaningful crop yield predictions.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <!-- DATASET -->
+
+            <div class="info-card dashboard-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="feature-icon">
+                        🌾
+                    </div>
+
+                    <span class="dashboard-number">
+                        01
+                    </span>
+
+                </div>
+
+                <h3>
+                    Dataset
+                </h3>
+
+                <h2>
+                    Crop Yield Data
+                </h2>
+
+                <p>
+                    Agricultural data containing crop-related attributes
+                    used for analysis, preprocessing and machine learning.
+                </p>
+
+                <a href="{{ url_for('dataset') }}"
+                   class="dashboard-link">
+
+                    Explore Dataset
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- PREPROCESSING -->
+
+            <div class="info-card dashboard-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="feature-icon">
+                        🧹
+                    </div>
+
+                    <span class="dashboard-number">
+                        02
+                    </span>
+
+                </div>
+
+                <h3>
+                    Preprocessing
+                </h3>
+
+                <h2>
+                    Data Preparation
+                </h2>
+
+                <p>
+                    Data cleaning, missing-value handling, categorical
+                    encoding, feature transformation and scaling.
+                </p>
+
+                <a href="{{ url_for('preprocessing') }}"
+                   class="dashboard-link">
+
+                    View Preprocessing
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- MACHINE LEARNING -->
+
+            <div class="info-card dashboard-card">
+
+                <div class="dashboard-card-top">
+
+                    <div class="feature-icon">
+                        🤖
+                    </div>
+
+                    <span class="dashboard-number">
+                        03
+                    </span>
+
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <h2>
+                    Regression Models
+                </h2>
+
+                <p>
+                    Multiple regression algorithms are trained and
+                    evaluated for crop yield prediction.
+                </p>
+
+                <a href="{{ url_for('models') }}"
+                   class="dashboard-link">
+
+                    Explore Models
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- PREDICTION -->
+
+            <div class="info-card dashboard-card dashboard-card-highlight">
+
+                <div class="dashboard-card-top">
+
+                    <div class="feature-icon">
+                        🌱
+                    </div>
+
+                    <span class="dashboard-number">
+                        04
+                    </span>
+
+                </div>
+
+                <h3>
+                    Prediction
+                </h3>
+
+                <h2>
+                    Yield Estimation
+                </h2>
+
+                <p>
+                    Use the trained machine learning model to generate
+                    an estimated crop yield from agricultural inputs.
+                </p>
+
+                <a href="{{ url_for('prediction') }}"
+                   class="dashboard-link">
+
+                    Make Prediction
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECT WORKFLOW
+========================================================= -->
+
+<section class="workflow-section dashboard-workflow">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <div class="section-label">
+
+                <span></span>
+
+                COMPLETE WORKFLOW
+
+                <span></span>
+
+            </div>
+
+            <h2>
+
+                From Raw Data
+
+                <span>
+                    To Prediction
+                </span>
+
+            </h2>
+
+            <p>
+                The complete machine learning pipeline followed
+                by the crop yield prediction system.
+            </p>
+
+        </div>
+
+
+        <div class="workflow">
+
+            <!-- STEP 1 -->
+
+            <div class="workflow-step">
+
+                <span>1</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-database"></i>
+                </div>
+
+                <h3>
+                    Dataset
+                </h3>
+
+                <p>
+                    Load and explore the agricultural dataset.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="workflow-step">
+
+                <span>2</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h3>
+                    Understand
+                </h3>
+
+                <p>
+                    Examine rows, columns and attributes.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="workflow-step">
+
+                <span>3</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+                <h3>
+                    EDA
+                </h3>
+
+                <p>
+                    Discover patterns and relationships.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="workflow-step">
+
+                <span>4</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-funnel"></i>
+                </div>
+
+                <h3>
+                    Clean
+                </h3>
+
+                <p>
+                    Handle missing and inconsistent data.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 5 -->
+
+            <div class="workflow-step">
+
+                <span>5</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-sliders"></i>
+                </div>
+
+                <h3>
+                    Transform
+                </h3>
+
+                <p>
+                    Encode and scale required features.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 6 -->
+
+            <div class="workflow-step">
+
+                <span>6</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+
+                <h3>
+                    Train
+                </h3>
+
+                <p>
+                    Train machine learning regression models.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 7 -->
+
+            <div class="workflow-step">
+
+                <span>7</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <h3>
+                    Evaluate
+                </h3>
+
+                <p>
+                    Compare model performance metrics.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 8 -->
+
+            <div class="workflow-step">
+
+                <span>8</span>
+
+                <div class="workflow-step-icon">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <h3>
+                    Predict
+                </h3>
+
+                <p>
+                    Generate the final crop yield prediction.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DATASET ANALYSIS
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                DATA ANALYSIS
+
+            </div>
+
+            <h2>
+
+                Understand Your
+
+                <span>
+                    Agricultural Data
+                </span>
+
+            </h2>
+
+            <p>
+                Explore the dataset and visualize important
+                relationships before building predictive models.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid dashboard-two-column">
+
+            <!-- DATASET -->
+
+            <div class="info-card large-dashboard-card">
+
+                <div class="large-card-icon">
+                    <i class="bi bi-database-fill"></i>
+                </div>
+
+                <div class="large-card-content">
+
+                    <span class="card-kicker">
+                        DATASET EXPLORATION
+                    </span>
+
+                    <h3>
+                        Raw Agricultural Dataset
+                    </h3>
+
+                    <p>
+                        Examine the agricultural dataset, understand
+                        its structure and inspect the available
+                        crop-related attributes used by the system.
+                    </p>
+
+                    <a href="{{ url_for('dataset') }}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-database"></i>
+
+                        View Dataset
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUALIZATION -->
+
+            <div class="info-card large-dashboard-card">
+
+                <div class="large-card-icon blue">
+                    <i class="bi bi-bar-chart-line-fill"></i>
+                </div>
+
+                <div class="large-card-content">
+
+                    <span class="card-kicker">
+                        EXPLORATORY ANALYSIS
+                    </span>
+
+                    <h3>
+                        Data Visualization
+                    </h3>
+
+                    <p>
+                        Use statistical summaries, charts and graphical
+                        analysis to understand distributions,
+                        correlations and relationships.
+                    </p>
+
+                    <a href="{{ url_for('visualization') }}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-graph-up"></i>
+
+                        View Visualization
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DATA PREPROCESSING
+========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                DATA PREPROCESSING
+
+            </div>
+
+            <h2>
+
+                Prepare Data For
+
+                <span>
+                    Machine Learning
+                </span>
+
+            </h2>
+
+            <p>
+                Proper preprocessing helps transform raw agricultural
+                information into a suitable format for model training.
+            </p>
+
+        </div>
+
+
+        <div class="technology-grid">
+
+            <!-- MISSING VALUES -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-bug"></i>
+                </div>
+
+                <span class="technology-number">
+                    01
+                </span>
+
+                <h3>
+                    Missing Value Handling
+                </h3>
+
+                <p>
+                    Identify missing values and apply appropriate
+                    imputation techniques such as mean, median
+                    or mode when required.
+                </p>
+
+            </div>
+
+
+            <!-- ENCODING -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-fonts"></i>
+                </div>
+
+                <span class="technology-number">
+                    02
+                </span>
+
+                <h3>
+                    Categorical Encoding
+                </h3>
+
+                <p>
+                    Transform categorical attributes into numerical
+                    representations suitable for machine learning.
+                </p>
+
+            </div>
+
+
+            <!-- SCALING -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-arrows-expand"></i>
+                </div>
+
+                <span class="technology-number">
+                    03
+                </span>
+
+                <h3>
+                    Feature Scaling
+                </h3>
+
+                <p>
+                    Scale numerical features using suitable
+                    standardization or normalization techniques.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURE PREPARATION -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-sliders2"></i>
+                </div>
+
+                <span class="technology-number">
+                    04
+                </span>
+
+                <h3>
+                    Feature Preparation
+                </h3>
+
+                <p>
+                    Prepare the final feature matrix and target
+                    variable for model training and evaluation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-actions">
+
+            <a href="{{ url_for('preprocessing') }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-funnel"></i>
+
+                View Preprocessing
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MACHINE LEARNING MODELS
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                MACHINE LEARNING
+
+            </div>
+
+            <h2>
+
+                Models Used For
+
+                <span>
+                    Yield Prediction
+                </span>
+
+            </h2>
+
+            <p>
+                Different regression algorithms can be compared
+                to identify a suitable model for crop yield prediction.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <!-- LINEAR REGRESSION -->
+
+            <div class="info-card model-card">
+
+                <div class="model-card-top">
+
+                    <div class="feature-icon">
+                        📐
+                    </div>
+
+                    <span class="model-tag">
+                        BASELINE
+                    </span>
+
+                </div>
+
+                <h3>
+                    Linear Regression
+                </h3>
+
+                <p>
+                    A fundamental regression algorithm used as a
+                    baseline for predicting the continuous crop
+                    yield target.
+                </p>
+
+            </div>
+
+
+            <!-- DECISION TREE -->
+
+            <div class="info-card model-card">
+
+                <div class="model-card-top">
+
+                    <div class="feature-icon">
+                        🌳
+                    </div>
+
+                    <span class="model-tag">
+                        TREE
+                    </span>
+
+                </div>
+
+                <h3>
+                    Decision Tree
+                </h3>
+
+                <p>
+                    A tree-based model capable of learning
+                    non-linear relationships between agricultural
+                    features and crop yield.
+                </p>
+
+            </div>
+
+
+            <!-- RANDOM FOREST -->
+
+            <div class="info-card model-card">
+
+                <div class="model-card-top">
+
+                    <div class="feature-icon">
+                        🌲
+                    </div>
+
+                    <span class="model-tag">
+                        ENSEMBLE
+                    </span>
+
+                </div>
+
+                <h3>
+                    Random Forest
+                </h3>
+
+                <p>
+                    An ensemble of decision trees designed to provide
+                    robust predictions across complex datasets.
+                </p>
+
+            </div>
+
+
+            <!-- GRADIENT BOOSTING -->
+
+            <div class="info-card model-card">
+
+                <div class="model-card-top">
+
+                    <div class="feature-icon">
+                        🚀
+                    </div>
+
+                    <span class="model-tag">
+                        BOOSTING
+                    </span>
+
+                </div>
+
+                <h3>
+                    Gradient Boosting
+                </h3>
+
+                <p>
+                    A sequential boosting approach that builds
+                    models to progressively reduce prediction errors.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-actions">
+
+            <a href="{{ url_for('models') }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-cpu"></i>
+
+                View ML Models
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MODEL EVALUATION
+========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                MODEL EVALUATION
+
+            </div>
+
+            <h2>
+
+                Measure Model
+
+                <span>
+                    Performance
+                </span>
+
+            </h2>
+
+            <p>
+                Standard regression metrics are used to compare
+                model performance and prediction accuracy.
+            </p>
+
+        </div>
+
+
+        <div class="technology-grid evaluation-grid">
+
+            <!-- MAE -->
+
+            <div class="technology-card evaluation-card">
+
+                <div class="metric-symbol">
+                    MAE
+                </div>
+
+                <h3>
+                    Mean Absolute Error
+                </h3>
+
+                <p>
+                    Measures the average absolute difference between
+                    actual and predicted values.
+                </p>
+
+                <span class="metric-note">
+                    Lower is generally better
+                </span>
+
+            </div>
+
+
+            <!-- MSE -->
+
+            <div class="technology-card evaluation-card">
+
+                <div class="metric-symbol">
+                    MSE
+                </div>
+
+                <h3>
+                    Mean Squared Error
+                </h3>
+
+                <p>
+                    Calculates the average squared difference between
+                    actual and predicted values.
+                </p>
+
+                <span class="metric-note">
+                    Lower is generally better
+                </span>
+
+            </div>
+
+
+            <!-- RMSE -->
+
+            <div class="technology-card evaluation-card">
+
+                <div class="metric-symbol">
+                    RMSE
+                </div>
+
+                <h3>
+                    Root Mean Squared Error
+                </h3>
+
+                <p>
+                    Represents prediction error in the same units
+                    as the target variable.
+                </p>
+
+                <span class="metric-note">
+                    Lower is generally better
+                </span>
+
+            </div>
+
+
+            <!-- R2 -->
+
+            <div class="technology-card evaluation-card">
+
+                <div class="metric-symbol">
+                    R²
+                </div>
+
+                <h3>
+                    R-Squared Score
+                </h3>
+
+                <p>
+                    Indicates how well the model explains variation
+                    in the target variable.
+                </p>
+
+                <span class="metric-note">
+                    Higher is generally preferred
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECT OUTPUTS
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                PROJECT OUTPUTS
+
+            </div>
+
+            <h2>
+
+                Analysis &
+
+                <span>
+                    Generated Results
+                </span>
+
+            </h2>
+
+            <p>
+                Important outputs generated during the agricultural
+                machine learning workflow.
+            </p>
+
+        </div>
+
+
+        <div class="table-wrapper dashboard-table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Output
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                        <th>
+                            Purpose
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                EDA Results
+                            </strong>
+                        </td>
+
+                        <td>
+                            outputs/EDA_Analysis_Outputs/
+                        </td>
+
+                        <td>
+                            Statistical summaries and
+                            visualization results.
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                Correlation Analysis
+                            </strong>
+                        </td>
+
+                        <td>
+                            outputs/Boxplots_correlation/
+                        </td>
+
+                        <td>
+                            Correlation heatmaps and
+                            boxplot analysis.
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                Model Evaluation
+                            </strong>
+                        </td>
+
+                        <td>
+                            outputs/model_evaluation/
+                        </td>
+
+                        <td>
+                            Model comparison and
+                            performance results.
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                Final Report
+                            </strong>
+                        </td>
+
+                        <td>
+                            outputs/reports/
+                        </td>
+
+                        <td>
+                            Crop yield prediction
+                            analysis and results.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL PREDICTION
+========================================================= -->
+
+<section class="dashboard-prediction-section">
+
+    <div class="dashboard-prediction-glow"></div>
+
+    <div class="container">
+
+        <div class="prediction-dashboard-card">
+
+            <div class="prediction-dashboard-icon">
+                🌾
+            </div>
+
+
+            <div class="prediction-dashboard-content">
+
+                <span class="prediction-dashboard-label">
+                    FINAL STAGE
+                </span>
+
+                <h2>
+                    Generate Your Crop Yield Prediction
+                </h2>
+
+                <p>
+                    Enter the required agricultural information
+                    and use the trained machine learning model
+                    to obtain an estimated crop yield.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('prediction') }}"
+               class="prediction-dashboard-button">
+
+                <span>
+                    Make a Prediction
+                </span>
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     COMPLETE PROJECT NAVIGATION
+========================================================= -->
+
+<section class="cta-section dashboard-cta">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <div class="section-label">
+
+                <span></span>
+
+                EXPLORE THE PROJECT
+
+                <span></span>
+
+            </div>
+
+
+            <h2>
+                Explore Every Stage of
+                <span>
+                    Crop Yield Prediction
+                </span>
+            </h2>
+
+
+            <p>
+                Navigate through the dataset, preprocessing,
+                visualizations, machine learning models,
+                prediction system and project reports.
+            </p>
+
+
+            <div class="buttons">
+
+                <a href="{{ url_for('dataset') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-database"></i>
+
+                    Dataset
+
+                </a>
+
+
+                <a href="{{ url_for('preprocessing') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-funnel"></i>
+
+                    Preprocessing
+
+                </a>
+
+
+                <a href="{{ url_for('visualization') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    Visualization
+
+                </a>
+
+
+                <a href="{{ url_for('models') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-cpu"></i>
+
+                    ML Models
+
+                </a>
+
+
+                <a href="{{ url_for('prediction') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-stars"></i>
+
+                    Prediction
+
+                </a>
+
+
+                <a href="{{ url_for('reports') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+
+                    Reports
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        /* =====================================================
+           SCROLL REVEAL
+        ===================================================== */
+
+        const revealElements =
+            document.querySelectorAll(
+                ".info-card, " +
+                ".technology-card, " +
+                ".workflow-step, " +
+                ".large-dashboard-card, " +
+                ".prediction-dashboard-card"
+            );
+
+
+        if ("IntersectionObserver" in window) {
+
+            const observer =
+                new IntersectionObserver(
+                    function (entries) {
+
+                        entries.forEach(
+                            function (entry) {
+
+                                if (
+                                    entry.isIntersecting
+                                ) {
+
+                                    entry.target.classList.add(
+                                        "reveal-visible"
+                                    );
+
+                                    observer.unobserve(
+                                        entry.target
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    },
+                    {
+                        threshold: 0.10,
+                        rootMargin:
+                            "0px 0px -40px 0px"
+                    }
+                );
+
+
+            revealElements.forEach(
+                function (element) {
+
+                    element.classList.add(
+                        "reveal-element"
+                    );
+
+                    observer.observe(element);
+
+                }
+            );
+
+        } else {
+
+            revealElements.forEach(
+                function (element) {
+
+                    element.classList.add(
+                        "reveal-visible"
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           BUTTON CLICK FEEDBACK
+        ===================================================== */
+
+        const buttons =
+            document.querySelectorAll(
+                ".btn, " +
+                ".dashboard-link, " +
+                ".prediction-dashboard-button"
+            );
+
+
+        buttons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        button.classList.add(
+                            "button-clicked"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                button.classList.remove(
+                                    "button-clicked"
+                                );
+
+                            },
+                            350
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           CARD HOVER TILT
+        ===================================================== */
+
+        const cards =
+            document.querySelectorAll(
+                ".dashboard-card"
+            );
+
+
+        if (
+            window.matchMedia(
+                "(min-width: 901px)"
+            ).matches
+        ) {
+
+            cards.forEach(
+                function (card) {
+
+                    card.addEventListener(
+                        "mousemove",
+                        function (event) {
+
+                            const rect =
+                                card.getBoundingClientRect();
+
+                            const x =
+                                event.clientX -
+                                rect.left;
+
+                            const y =
+                                event.clientY -
+                                rect.top;
+
+                            const centerX =
+                                rect.width / 2;
+
+                            const centerY =
+                                rect.height / 2;
+
+                            const rotateX =
+                                ((y - centerY) /
+                                centerY) * -1.5;
+
+                            const rotateY =
+                                ((x - centerX) /
+                                centerX) * 1.5;
+
+
+                            card.style.transform =
+                                "perspective(1000px) " +
+                                "rotateX(" +
+                                rotateX +
+                                "deg) " +
+                                "rotateY(" +
+                                rotateY +
+                                "deg) " +
+                                "translateY(-5px)";
+
+                        }
+                    );
+
+
+                    card.addEventListener(
+                        "mouseleave",
+                        function () {
+
+                            card.style.transform =
+                                "";
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}

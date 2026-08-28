@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contact - Crop Yield Prediction System
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     PAGE HEADER
+============================================================ -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Have questions, suggestions, or feedback about the
+            Crop Yield Prediction System? Send us a message.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     CONTACT PAGE
+============================================================ -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+            <!-- =================================================
+                 CONTACT INFORMATION
+            ================================================== -->
+
+            <div class="contact-info">
+
+                <h2>
+                    Get in Touch
+                </h2>
+
+                <p class="section-text">
+
+                    If you have questions, suggestions, feedback,
+                    or require additional information about the
+                    Crop Yield Prediction project, you can use
+                    the contact form.
+
+                </p>
+
+
+                <!-- PROJECT CARD -->
+
+                <div class="info-card">
+
+                    <div class="feature-icon">
+                        🌾
+                    </div>
+
+                    <h3>
+                        Crop Yield Prediction
+                    </h3>
+
+                    <p>
+                        A Machine Learning based system for
+                        analyzing agricultural data and
+                        predicting crop yield.
+                    </p>
+
+                </div>
+
+
+                <!-- TECHNOLOGY CARD -->
+
+                <div class="info-card">
+
+                    <div class="feature-icon">
+                        🤖
+                    </div>
+
+                    <h3>
+                        Technologies
+                    </h3>
+
+                    <p>
+                        Python, Pandas, NumPy, Scikit-learn,
+                        Matplotlib, Seaborn and Flask.
+                    </p>
+
+                </div>
+
+
+                <!-- PROJECT TYPE CARD -->
+
+                <div class="info-card">
+
+                    <div class="feature-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Project Type
+                    </h3>
+
+                    <p>
+                        Machine Learning and Data Analytics
+                        Project.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 CONTACT FORM
+            ================================================== -->
+
+            <div class="contact-form-card">
+
+                <h2>
+                    Send a Message
+                </h2>
+
+                <p>
+                    Fill in the details below and submit your
+                    message.
+                </p>
+
+
+                <!-- IMPORTANT:
+                     app.py uses /contact/submit
+                -->
+
+                <form
+                    action="{{ url_for('contact_submit') }}"
+                    method="POST"
+                >
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="form-group">
+
+                        <label for="subject">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Enter subject"
+                        >
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="form-group">
+
+                        <label for="message">
+                            Message
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="7"
+                            placeholder="Enter your message"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="buttons">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="bi bi-send"></i>
+
+                            Send Message
+
+                        </button>
+
+
+                        <button
+                            type="reset"
+                            class="btn secondary"
+                        >
+
+                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     PROJECT WORKFLOW
+============================================================ -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Project Workflow
+        </h2>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+
+                <span>1</span>
+
+                <h3>
+                    Dataset
+                </h3>
+
+                <p>
+                    Load agricultural data.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>2</span>
+
+                <h3>
+                    EDA
+                </h3>
+
+                <p>
+                    Analyze patterns and relationships.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>3</span>
+
+                <h3>
+                    Preprocessing
+                </h3>
+
+                <p>
+                    Clean and transform the data.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>4</span>
+
+                <h3>
+                    Training
+                </h3>
+
+                <p>
+                    Train ML regression models.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>5</span>
+
+                <h3>
+                    Evaluation
+                </h3>
+
+                <p>
+                    Compare model performance.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>6</span>
+
+                <h3>
+                    Prediction
+                </h3>
+
+                <p>
+                    Generate crop yield predictions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     EXPLORE PROJECT
+============================================================ -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2>
+            Explore Our Project
+        </h2>
+
+        <p>
+            Explore the dataset, preprocessing techniques,
+            visualizations, machine learning models and
+            prediction system.
+        </p>
+
+
+        <div class="buttons">
+
+            <a
+                href="{{ url_for('dataset') }}"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-database"></i>
+                Dataset
+            </a>
+
+
+            <a
+                href="{{ url_for('models') }}"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-cpu"></i>
+                ML Models
+            </a>
+
+
+            <a
+                href="{{ url_for('prediction') }}"
+                class="btn btn-primary"
+            >
+                <i class="bi bi-stars"></i>
+                Prediction
+            </a>
+
+
+            <a
+                href="{{ url_for('index') }}"
+                class="btn secondary"
+            >
+                <i class="bi bi-house"></i>
+                Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

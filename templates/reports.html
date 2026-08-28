@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - Crop Yield Prediction{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <!-- ===================================================== -->
+    <!-- Page Header -->
+    <!-- ===================================================== -->
+
+    <h1>Crop Yield Prediction Reports</h1>
+
+    <p>
+        This page presents the analysis and machine learning evaluation
+        results generated during the Crop Yield Prediction project.
+    </p>
+
+
+    <!-- ===================================================== -->
+    <!-- Report Overview -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Project Report Overview</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>EDA Report</h3>
+
+                <p>
+                    Contains statistical summaries, distributions,
+                    missing-value analysis, correlations and other
+                    exploratory data analysis results.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Model Evaluation</h3>
+
+                <p>
+                    Contains the comparison of the trained regression
+                    models using evaluation metrics.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Prediction Analysis</h3>
+
+                <p>
+                    Contains information related to predicted and actual
+                    crop yield values.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Final Report</h3>
+
+                <p>
+                    The final crop yield report summarizes the important
+                    results obtained from the complete machine learning
+                    workflow.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Model Evaluation -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Model Evaluation Results</h2>
+
+        <p>
+            Four regression models are trained for crop yield prediction.
+            Their performance can be compared using MAE, MSE, RMSE and
+            R² Score.
+        </p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Model</th>
+                    <th>MAE</th>
+                    <th>MSE</th>
+                    <th>RMSE</th>
+                    <th>R² Score</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% if results is defined and results %}
+
+                    {% for result in results %}
+
+                    <tr>
+                        <td>
+                            {{ result.model }}
+                        </td>
+
+                        <td>
+                            {{ result.mae }}
+                        </td>
+
+                        <td>
+                            {{ result.mse }}
+                        </td>
+
+                        <td>
+                            {{ result.rmse }}
+                        </td>
+
+                        <td>
+                            {{ result.r2 }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="5">
+                            Model evaluation results will appear here
+                            after evaluate_models_M3.py is executed.
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Evaluation Explanation -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Evaluation Metrics</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>MAE</h3>
+
+                <p>
+                    Mean Absolute Error represents the average absolute
+                    difference between actual and predicted crop yield.
+                </p>
+
+                <p>
+                    <strong>Lower value = better performance</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>MSE</h3>
+
+                <p>
+                    Mean Squared Error calculates the average squared
+                    prediction error.
+                </p>
+
+                <p>
+                    <strong>Lower value = better performance</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>RMSE</h3>
+
+                <p>
+                    Root Mean Squared Error is expressed in the same
+                    general unit as the target variable.
+                </p>
+
+                <p>
+                    <strong>Lower value = better performance</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>R² Score</h3>
+
+                <p>
+                    R² Score measures how much of the variation in crop
+                    yield is explained by the model.
+                </p>
+
+                <p>
+                    <strong>Higher value = better performance</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Generated Evaluation Files -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Generated Evaluation Outputs</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>File</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        model_comparison.csv
+                    </td>
+
+                    <td>
+                        outputs/model_evaluation/
+                    </td>
+
+                    <td>
+                        Comparison of regression model performance.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        actual_vs_predicted.png
+                    </td>
+
+                    <td>
+                        outputs/model_evaluation/
+                    </td>
+
+                    <td>
+                        Comparison between actual and predicted yield
+                        values.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        residual_plot.png
+                    </td>
+
+                    <td>
+                        outputs/model_evaluation/
+                    </td>
+
+                    <td>
+                        Visualization of prediction residuals.
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        feature_importance.png
+                    </td>
+
+                    <td>
+                        outputs/model_evaluation/
+                    </td>
+
+                    <td>
+                        Visualization of important features used by
+                        the model.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- EDA Outputs -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Exploratory Data Analysis Outputs</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Statistical Summary</h3>
+
+                <p>
+                    Statistical information about the dataset features.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Correlation Matrix</h3>
+
+                <p>
+                    Shows the relationship between numerical features.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Correlation Heatmap</h3>
+
+                <p>
+                    Provides a visual representation of feature
+                    correlations.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Missing Values Heatmap</h3>
+
+                <p>
+                    Shows the distribution of missing values across
+                    dataset attributes.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Pairplot</h3>
+
+                <p>
+                    Displays pairwise relationships between numerical
+                    attributes.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Target Distribution</h3>
+
+                <p>
+                    Shows the distribution of the crop yield target
+                    variable.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Final Crop Yield Report -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Final Crop Yield Report</h2>
+
+        <div class="card">
+
+            <p>
+                The final report is stored in:
+            </p>
+
+            <p>
+                <strong>
+                    outputs/reports/crop_yield_report.csv
+                </strong>
+            </p>
+
+            <p>
+                This report can be generated after completing the
+                preprocessing, model training and model evaluation
+                stages.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Project Summary -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Project Summary</h2>
+
+        <p>
+            The Crop Yield Prediction project follows a complete
+            machine learning workflow beginning with dataset loading
+            and understanding, followed by missing-value handling,
+            exploratory data analysis, categorical encoding,
+            feature scaling, model training, model evaluation and
+            final crop yield prediction.
+        </p>
+
+        <p>
+            The trained models are saved in the
+            <strong>models/</strong> directory, while analysis,
+            visualization and evaluation results are stored in the
+            <strong>outputs/</strong> directory.
+        </p>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Navigation -->
+    <!-- ===================================================== -->
+
+    <section class="cta">
+
+        <h2>Continue Exploring the Project</h2>
+
+        <p>
+            Use the links below to explore the dashboard or make a
+            new crop yield prediction.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/dashboard" class="btn">
+                Dashboard
+            </a>
+
+            <a href="/prediction" class="btn">
+                Prediction
+            </a>
+
+            <a href="/" class="btn secondary">
+                Home
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

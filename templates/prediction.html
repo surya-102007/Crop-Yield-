@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Yield Prediction{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <!-- ===================================================== -->
+    <!-- Page Header -->
+    <!-- ===================================================== -->
+
+    <h1>Crop Yield Prediction</h1>
+
+    <p>
+        Enter the required agricultural and environmental parameters
+        below to predict the expected crop yield using the trained
+        machine learning model.
+    </p>
+
+    {% if error %}
+    <div class="custom-alert alert-error" role="alert">
+        <div class="alert-message">{{ error }}</div>
+    </div>
+    {% endif %}
+
+
+    <!-- ===================================================== -->
+    <!-- Prediction Form -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Enter Crop Details</h2>
+
+        <form action="{{ url_for('prediction') }}" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <!-- Crop -->
+
+            <label for="crop">
+                Crop
+            </label>
+
+            <select id="crop" name="crop" required>
+                <option value="">-- Select Crop --</option>
+                {% for crop_option in crops %}
+                <option value="{{ crop_option }}">{{ crop_option }}</option>
+                {% endfor %}
+            </select>
+
+
+            <!-- State -->
+
+            <label for="state">
+                State
+            </label>
+
+            <select id="state" name="state" required>
+                <option value="">-- Select State --</option>
+                {% for state_option in states %}
+                <option value="{{ state_option }}">{{ state_option }}</option>
+                {% endfor %}
+            </select>
+
+
+            <!-- Season -->
+
+            <label for="season">
+                Season
+            </label>
+
+            <select id="season" name="season" required>
+                <option value="">-- Select Season --</option>
+                {% for season_option in seasons %}
+                <option value="{{ season_option }}">{{ season_option }}</option>
+                {% endfor %}
+            </select>
+
+
+            <!-- Crop Year -->
+
+            <label for="crop_year">
+                Crop Year
+            </label>
+
+            <input
+                type="number"
+                id="crop_year"
+                name="crop_year"
+                step="1"
+                min="1900"
+                max="{{ current_year + 1 }}"
+                value="{{ current_year }}"
+                placeholder="Enter crop year"
+                required
+            >
+
+
+            <!-- Area -->
+
+            <label for="area">
+                Area
+            </label>
+
+            <input
+                type="number"
+                id="area"
+                name="area"
+                step="any"
+                min="0"
+                placeholder="Enter cultivated area"
+                required
+            >
+
+
+            <!-- Rainfall -->
+
+            <label for="rainfall">
+                Rainfall
+            </label>
+
+            <input
+                type="number"
+                id="rainfall"
+                name="rainfall"
+                step="any"
+                min="0"
+                placeholder="Enter rainfall"
+                required
+            >
+
+
+            <!-- Fertilizer -->
+
+            <label for="fertilizer">
+                Fertilizer
+            </label>
+
+            <input
+                type="number"
+                id="fertilizer"
+                name="fertilizer"
+                step="any"
+                min="0"
+                placeholder="Enter fertilizer value"
+                required
+            >
+
+
+            <!-- Pesticide -->
+
+            <label for="pesticide">
+                Pesticide
+            </label>
+
+            <input
+                type="number"
+                id="pesticide"
+                name="pesticide"
+                step="any"
+                min="0"
+                placeholder="Enter pesticide value"
+                required
+            >
+
+
+            <!-- ================================================= -->
+            <!-- Model Selection -->
+            <!-- ================================================= -->
+
+            <label for="model">
+                Select Prediction Model
+            </label>
+
+            <select id="model" name="model" required>
+
+                <option value="">
+                    -- Select Model --
+                </option>
+
+                <option value="linear_regression">
+                    Linear Regression
+                </option>
+
+                <option value="decision_tree">
+                    Decision Tree
+                </option>
+
+                <option value="random_forest">
+                    Random Forest
+                </option>
+
+                <option value="gradient_boosting">
+                    Gradient Boosting
+                </option>
+
+            </select>
+
+
+            <!-- ================================================= -->
+            <!-- Submit -->
+            <!-- ================================================= -->
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Predict Crop Yield
+                </button>
+
+                <button
+                    type="reset"
+                    class="secondary"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Prediction Result -->
+    <!-- ===================================================== -->
+
+    {% if prediction is defined and prediction is not none %}
+
+    <section class="section">
+
+        <div class="card">
+
+            <h2>Prediction Result</h2>
+
+            <p>
+                Based on the entered agricultural parameters,
+                the predicted crop yield is:
+            </p>
+
+            <h2>
+                {{ prediction }}
+            </h2>
+
+            {% if model_name is defined %}
+
+            <p>
+                <strong>Model Used:</strong>
+                {{ model_name }}
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ===================================================== -->
+    <!-- Information -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>How Prediction Works</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>1. Input Data</h3>
+
+                <p>
+                    The user provides crop, location and agricultural
+                    parameters through the prediction form.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>2. Preprocessing</h3>
+
+                <p>
+                    The input values are processed using the same
+                    preprocessing techniques applied to the training
+                    dataset.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>3. Machine Learning</h3>
+
+                <p>
+                    The selected trained regression model receives the
+                    processed feature values.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>4. Yield Prediction</h3>
+
+                <p>
+                    The model generates the estimated crop yield based
+                    on the supplied input parameters.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Navigation -->
+    <!-- ===================================================== -->
+
+    <section class="cta">
+
+        <h2>Explore the Project</h2>
+
+        <p>
+            View the dashboard and generated reports for a complete
+            overview of the crop yield prediction system.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/models" class="btn">
+                Previous: Models
+            </a>
+
+            <a href="/dashboard" class="btn">
+                Dashboard
+            </a>
+
+            <a href="/reports" class="btn">
+                Reports
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

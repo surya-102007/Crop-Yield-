@@ -1,0 +1,2 @@
+Target_Column,Target_Data_Type,Number_of_Records,Minimum_Yield,Maximum_Yield,Mean_Yield,Median_Yield
+Yield,float64,19689,-0.0910343571515791,23.93878139052553,3.4644777608293774e-17,-0.0898616156107069

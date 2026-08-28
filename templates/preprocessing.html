@@ -1,0 +1,827 @@
+{% extends "base.html" %}
+
+{% block title %}
+Preprocessing - Crop Yield Prediction System
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>Data Preprocessing</h1>
+
+        <p>
+            Cleaning, transforming and preparing the crop yield
+            dataset for Machine Learning.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     INTRODUCTION
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Preprocessing Overview
+        </h2>
+
+        <p class="section-text">
+
+            Data preprocessing is an important stage of the Crop
+            Yield Prediction System. The raw agricultural dataset
+            is cleaned and transformed before it is supplied to
+            Machine Learning models.
+
+        </p>
+
+        <p class="section-text">
+
+            In this project, different missing-value imputation
+            methods, categorical encoding techniques and numerical
+            transformation techniques are implemented separately.
+            The processed datasets are saved in the
+            <strong>dataset/</strong> folder.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PREPROCESSING PIPELINE
+========================= -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Preprocessing Pipeline
+        </h2>
+
+        <div class="workflow">
+
+            <div class="workflow-step">
+
+                <span>1</span>
+
+                <h3>
+                    Raw Dataset
+                </h3>
+
+                <p>
+                    crop_yield_raw.csv
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+            <div class="workflow-step">
+
+                <span>2</span>
+
+                <h3>
+                    Data Cleaning
+                </h3>
+
+                <p>
+                    Remove duplicates and handle missing values.
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+            <div class="workflow-step">
+
+                <span>3</span>
+
+                <h3>
+                    Encoding
+                </h3>
+
+                <p>
+                    Transform categorical attributes.
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+            <div class="workflow-step">
+
+                <span>4</span>
+
+                <h3>
+                    Scaling
+                </h3>
+
+                <p>
+                    Scale and normalize numerical features.
+                </p>
+
+            </div>
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+            <div class="workflow-step">
+
+                <span>5</span>
+
+                <h3>
+                    Final Dataset
+                </h3>
+
+                <p>
+                    Prepared for Machine Learning.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MISSING VALUE IMPUTATION
+========================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Missing Value Imputation
+        </h2>
+
+        <p class="section-text">
+
+            Missing values are identified in the raw dataset and
+            different imputation techniques are applied to create
+            separate cleaned datasets.
+
+        </p>
+
+        <div class="feature-grid">
+
+            <!-- Mean -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Mean Imputation
+                </h3>
+
+                <p>
+                    Missing numerical values are replaced with the
+                    mean value of the corresponding numerical
+                    attribute.
+                </p>
+
+                <p>
+                    <strong>Output:</strong>
+                    crop_yield_clean_mean.csv
+                </p>
+
+            </div>
+
+
+            <!-- Median -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📈
+                </div>
+
+                <h3>
+                    Median Imputation
+                </h3>
+
+                <p>
+                    Missing numerical values are replaced with the
+                    median value of the corresponding attribute.
+                    Median is useful when numerical data contains
+                    extreme values.
+                </p>
+
+                <p>
+                    <strong>Output:</strong>
+                    crop_yield_clean_median.csv
+                </p>
+
+            </div>
+
+
+            <!-- Mode -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    Mode Imputation
+                </h3>
+
+                <p>
+                    Missing categorical values are replaced with
+                    the most frequently occurring value of the
+                    corresponding attribute.
+                </p>
+
+                <p>
+                    <strong>Output:</strong>
+                    crop_yield_clean_mode.csv
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ENCODING TECHNIQUES
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Categorical Encoding Techniques
+        </h2>
+
+        <p class="section-text">
+
+            Machine Learning algorithms generally require numerical
+            representations of categorical attributes. Therefore,
+            multiple encoding techniques are implemented in this
+            project.
+
+        </p>
+
+
+        <div class="info-grid">
+
+            <!-- Label Encoding -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🏷️
+                </div>
+
+                <h3>
+                    Label Encoding
+                </h3>
+
+                <p>
+                    Each category is converted into a numerical
+                    label.
+                </p>
+
+                <p>
+                    <strong>Output:</strong><br>
+                    crop_yield_label_encode.csv
+                </p>
+
+            </div>
+
+
+            <!-- One Hot -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🔘
+                </div>
+
+                <h3>
+                    One-Hot Encoding
+                </h3>
+
+                <p>
+                    Each category is represented using separate
+                    binary columns.
+                </p>
+
+                <p>
+                    <strong>Output:</strong><br>
+                    crop_yield_one_hot_encode.csv
+                </p>
+
+            </div>
+
+
+            <!-- Ordinal -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    Ordinal Encoding
+                </h3>
+
+                <p>
+                    Categories are converted into ordered numerical
+                    representations.
+                </p>
+
+                <p>
+                    <strong>Output:</strong><br>
+                    crop_yield_ordinal_encode.csv
+                </p>
+
+            </div>
+
+
+            <!-- Target -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Target Encoding
+                </h3>
+
+                <p>
+                    Categories are represented using information
+                    derived from the target variable.
+                </p>
+
+                <p>
+                    <strong>Output:</strong><br>
+                    crop_yield_target_encode.csv
+                </p>
+
+            </div>
+
+
+            <!-- Embedding -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Embedding Encoding
+                </h3>
+
+                <p>
+                    Categorical values are represented using
+                    numerical vector representations.
+                </p>
+
+                <p>
+                    <strong>Output:</strong><br>
+                    crop_yield_embedding_encode.csv
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NUMERICAL TRANSFORMATIONS
+========================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Numerical Feature Transformation
+        </h2>
+
+        <p class="section-text">
+
+            Numerical attributes can have different ranges and
+            distributions. Scaling and normalization help prepare
+            numerical features for Machine Learning algorithms.
+
+        </p>
+
+
+        <div class="feature-grid">
+
+            <!-- Min Max -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📏
+                </div>
+
+                <h3>
+                    Min-Max Scaling
+                </h3>
+
+                <p>
+                    Transforms numerical values into a specified
+                    range, commonly between 0 and 1.
+                </p>
+
+            </div>
+
+
+            <!-- Standardization -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📐
+                </div>
+
+                <h3>
+                    Standardization
+                </h3>
+
+                <p>
+                    Transforms numerical features using their mean
+                    and standard deviation.
+                </p>
+
+            </div>
+
+
+            <!-- Normalization -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⚖️
+                </div>
+
+                <h3>
+                    Normalization
+                </h3>
+
+                <p>
+                    Scales feature vectors so that their magnitude
+                    is controlled using normalization techniques.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="file-output">
+
+            <h3>
+                Preprocessed Dataset
+            </h3>
+
+            <p>
+                The different numerical transformations are stored
+                in the combined preprocessing output:
+            </p>
+
+            <strong>
+                crop_yield_minmax_standard_normalized.csv
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL PREPROCESSING
+========================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Final Preprocessing
+        </h2>
+
+        <div class="final-process-card">
+
+            <div class="final-process-icon">
+                ✅
+            </div>
+
+            <div>
+
+                <h3>
+                    crop_yield_final_preprocess.csv
+                </h3>
+
+                <p>
+
+                    After cleaning, encoding and numerical
+                    transformation, the final preprocessing stage
+                    produces the dataset used for Machine Learning
+                    model development.
+
+                </p>
+
+                <p>
+
+                    This final dataset is passed to the model
+                    training stage where different regression
+                    algorithms are trained and evaluated.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PREPROCESSING SUMMARY TABLE
+========================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Preprocessing Summary
+        </h2>
+
+        <div class="table-container">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Technique
+                        </th>
+
+                        <th>
+                            Purpose
+                        </th>
+
+                        <th>
+                            Output Dataset
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            Mean Imputation
+                        </td>
+
+                        <td>
+                            Handle missing numerical values
+                        </td>
+
+                        <td>
+                            crop_yield_clean_mean.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Median Imputation
+                        </td>
+
+                        <td>
+                            Handle missing numerical values
+                        </td>
+
+                        <td>
+                            crop_yield_clean_median.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Mode Imputation
+                        </td>
+
+                        <td>
+                            Handle missing categorical values
+                        </td>
+
+                        <td>
+                            crop_yield_clean_mode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Label Encoding
+                        </td>
+
+                        <td>
+                            Convert categories into labels
+                        </td>
+
+                        <td>
+                            crop_yield_label_encode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            One-Hot Encoding
+                        </td>
+
+                        <td>
+                            Convert categories into binary columns
+                        </td>
+
+                        <td>
+                            crop_yield_one_hot_encode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Ordinal Encoding
+                        </td>
+
+                        <td>
+                            Encode categorical values numerically
+                        </td>
+
+                        <td>
+                            crop_yield_ordinal_encode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Target Encoding
+                        </td>
+
+                        <td>
+                            Encode categories using target information
+                        </td>
+
+                        <td>
+                            crop_yield_target_encode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Embedding Encoding
+                        </td>
+
+                        <td>
+                            Represent categories using vectors
+                        </td>
+
+                        <td>
+                            crop_yield_embedding_encode.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Min-Max / Standardization /
+                            Normalization
+                        </td>
+
+                        <td>
+                            Transform numerical features
+                        </td>
+
+                        <td>
+                            crop_yield_minmax_standard_normalized.csv
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Final Preprocessing
+                        </td>
+
+                        <td>
+                            Prepare data for Machine Learning
+                        </td>
+
+                        <td>
+                            crop_yield_final_preprocess.csv
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     NEXT STEP
+========================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2>
+            Explore the Processed Data
+        </h2>
+
+        <p>
+            Continue to the visualization section to explore
+            distributions, correlations, outliers and relationships
+            in the crop yield dataset.
+        </p>
+
+        <a href="/visualization" class="btn btn-primary">
+            📊 View Visualization
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

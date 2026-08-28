@@ -1,0 +1,1131 @@
+{% extends "base.html" %}
+
+{% block title %}
+About - Crop Yield Prediction System
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================================================
+     PAGE HEADER
+========================================================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <div class="section-label">
+            <span></span>
+            ABOUT THE SYSTEM
+            <span></span>
+        </div>
+
+        <h1>
+            Crop Yield Prediction System
+        </h1>
+
+        <p>
+            Understanding the agricultural dataset,
+            machine learning workflow and prediction process.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     INTRODUCTION
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                INTRODUCTION
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                About Crop Yield
+                <span>Prediction</span>
+            </h2>
+
+        </div>
+
+
+        <div class="about-intro-card">
+
+            <div class="about-intro-icon">
+                🌾
+            </div>
+
+
+            <div class="about-intro-content">
+
+                <h3>
+                    Smart Agriculture Through Machine Learning
+                </h3>
+
+                <p>
+                    The Crop Yield Prediction System is a
+                    Machine Learning based application developed
+                    to analyze agricultural dataset information
+                    and predict crop yield.
+                </p>
+
+                <p>
+                    The system uses agricultural information and
+                    applies data preprocessing, exploratory data
+                    analysis, visualization and Machine Learning
+                    techniques to generate data-driven crop yield
+                    predictions.
+                </p>
+
+                <p>
+                    The main purpose of this project is to
+                    demonstrate how Machine Learning can be applied
+                    to agricultural data for predictive analysis
+                    and decision support.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECT OBJECTIVE
+========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                PROJECT OBJECTIVE
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                What This System
+                <span>Does</span>
+            </h2>
+
+            <p>
+                The project combines agricultural data analysis
+                with machine learning to understand crop yield
+                patterns and generate predictions.
+            </p>
+
+        </div>
+
+
+        <div class="info-grid">
+
+            <!-- OBJECTIVE 1 -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🌾
+                </div>
+
+                <h3>
+                    Crop Yield Analysis
+                </h3>
+
+                <p>
+                    Analyze agricultural attributes and understand
+                    their relationship with crop yield.
+                </p>
+
+            </div>
+
+
+            <!-- OBJECTIVE 2 -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🧹
+                </div>
+
+                <h3>
+                    Data Preprocessing
+                </h3>
+
+                <p>
+                    Prepare the dataset by handling data quality
+                    issues, missing values and feature
+                    transformations before Machine Learning.
+                </p>
+
+            </div>
+
+
+            <!-- OBJECTIVE 3 -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Exploratory Analysis
+                </h3>
+
+                <p>
+                    Use statistical summaries and visualizations
+                    to understand distributions, relationships
+                    and important patterns in the dataset.
+                </p>
+
+            </div>
+
+
+            <!-- OBJECTIVE 4 -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Train regression models and compare their
+                    performance for crop yield prediction.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECT MODULES
+========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                PROJECT MODULES
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                Complete Machine Learning
+                <span>Workflow</span>
+            </h2>
+
+            <p>
+                The system is organized into different modules
+                covering the complete agricultural data analysis
+                and prediction workflow.
+            </p>
+
+        </div>
+
+
+        <div class="module-list">
+
+            <!-- MODULE 01 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    01
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Dataset Loading & Understanding
+                    </h3>
+
+                    <p>
+                        The dataset is loaded and examined to
+                        understand its rows, columns, attributes,
+                        data types and overall structure.
+                    </p>
+
+                    <a href="{{ url_for('dataset') }}">
+                        Explore Dataset
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 02 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    02
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Missing Value Analysis
+                    </h3>
+
+                    <p>
+                        Missing values are identified and the
+                        dataset is examined for possible data
+                        quality issues before model training.
+                    </p>
+
+                    <a href="{{ url_for('dataset') }}">
+                        View Dataset
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 03 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    03
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Exploratory Data Analysis
+                    </h3>
+
+                    <p>
+                        Statistical analysis and visualizations
+                        are used to understand distributions,
+                        relationships and important patterns
+                        in the agricultural data.
+                    </p>
+
+                    <a href="{{ url_for('visualization') }}">
+                        View Visualizations
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 04 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    04
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Data Encoding
+                    </h3>
+
+                    <p>
+                        Categorical attributes can be transformed
+                        into numerical representations so that
+                        they can be processed by Machine Learning
+                        algorithms.
+                    </p>
+
+                    <a href="{{ url_for('preprocessing') }}">
+                        View Preprocessing
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 05 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    05
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Normalization & Final Preprocessing
+                    </h3>
+
+                    <p>
+                        Numerical features can be transformed
+                        using appropriate scaling and
+                        preprocessing techniques before model
+                        training.
+                    </p>
+
+                    <a href="{{ url_for('preprocessing') }}">
+                        View Preprocessing
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 06 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    06
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Machine Learning Model Training
+                    </h3>
+
+                    <p>
+                        Multiple regression models are trained
+                        using the prepared agricultural dataset
+                        to learn relationships between input
+                        features and crop yield.
+                    </p>
+
+                    <a href="{{ url_for('models') }}">
+                        Explore ML Models
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 07 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    07
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Model Evaluation
+                    </h3>
+
+                    <p>
+                        The trained models are evaluated using
+                        appropriate regression performance
+                        metrics and analytical results.
+                    </p>
+
+                    <a href="{{ url_for('models') }}">
+                        View Models
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODULE 08 -->
+
+            <div class="module-item">
+
+                <div class="module-number">
+                    08
+                </div>
+
+                <div class="module-content">
+
+                    <h3>
+                        Crop Yield Prediction
+                    </h3>
+
+                    <p>
+                        A selected trained model is used to
+                        generate crop yield predictions from
+                        agricultural input information.
+                    </p>
+
+                    <a href="{{ url_for('prediction') }}">
+                        Start Prediction
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TECHNOLOGIES
+========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                TECHNOLOGIES USED
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                Tools Behind The
+                <span>System</span>
+            </h2>
+
+            <p>
+                The project combines Python-based data science
+                technologies with Flask for the web application.
+            </p>
+
+        </div>
+
+
+        <div class="technology-grid">
+
+            <!-- PYTHON -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-filetype-py"></i>
+                </div>
+
+                <h3>
+                    Python
+                </h3>
+
+                <p>
+                    Used as the primary programming language for
+                    data processing, analysis and Machine Learning.
+                </p>
+
+            </div>
+
+
+            <!-- PANDAS -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-table"></i>
+                </div>
+
+                <h3>
+                    Pandas
+                </h3>
+
+                <p>
+                    Used for loading, manipulating and analyzing
+                    the agricultural dataset.
+                </p>
+
+            </div>
+
+
+            <!-- NUMPY -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-calculator"></i>
+                </div>
+
+                <h3>
+                    NumPy
+                </h3>
+
+                <p>
+                    Used for numerical operations and efficient
+                    data processing.
+                </p>
+
+            </div>
+
+
+            <!-- MATPLOTLIB -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+                <h3>
+                    Matplotlib & Seaborn
+                </h3>
+
+                <p>
+                    Used to create statistical plots and
+                    visualizations for exploratory analysis.
+                </p>
+
+            </div>
+
+
+            <!-- SCIKIT LEARN -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+
+                <h3>
+                    Scikit-learn
+                </h3>
+
+                <p>
+                    Used for preprocessing, model training,
+                    evaluation and prediction.
+                </p>
+
+            </div>
+
+
+            <!-- FLASK -->
+
+            <div class="technology-card">
+
+                <div class="technology-icon">
+                    <i class="bi bi-globe2"></i>
+                </div>
+
+                <h3>
+                    Flask
+                </h3>
+
+                <p>
+                    Used to create the web application and connect
+                    the Machine Learning functionality with the
+                    user interface.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     OVERALL WORKFLOW
+========================================================= -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="section-label">
+
+                <span></span>
+
+                OVERALL WORKFLOW
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                From Raw Data
+                <span>To Prediction</span>
+            </h2>
+
+            <p>
+                The complete system follows a structured
+                agricultural Machine Learning workflow.
+            </p>
+
+        </div>
+
+
+        <div class="workflow">
+
+            <!-- STEP 1 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    1
+                </span>
+
+                <h3>
+                    Load
+                </h3>
+
+                <p>
+                    Load the raw crop yield dataset.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    2
+                </span>
+
+                <h3>
+                    Clean
+                </h3>
+
+                <p>
+                    Identify and handle data quality issues.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    3
+                </span>
+
+                <h3>
+                    Transform
+                </h3>
+
+                <p>
+                    Prepare features for Machine Learning.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    4
+                </span>
+
+                <h3>
+                    Analyze
+                </h3>
+
+                <p>
+                    Perform EDA and visualization.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 5 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    5
+                </span>
+
+                <h3>
+                    Train
+                </h3>
+
+                <p>
+                    Train Machine Learning regression models.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                <i class="bi bi-arrow-right"></i>
+            </div>
+
+
+            <!-- STEP 6 -->
+
+            <div class="workflow-step">
+
+                <span>
+                    6
+                </span>
+
+                <h3>
+                    Predict
+                </h3>
+
+                <p>
+                    Generate crop yield predictions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     QUICK NAVIGATION
+========================================================= -->
+
+<section class="section about-navigation">
+
+    <div class="container">
+
+        <div class="section-heading centered">
+
+            <div class="section-label">
+
+                <span></span>
+
+                EXPLORE THE SYSTEM
+
+                <span></span>
+
+            </div>
+
+            <h2>
+                Explore Every
+                <span>Module</span>
+            </h2>
+
+            <p>
+                Navigate through the major components of the
+                Crop Yield Prediction System.
+            </p>
+
+        </div>
+
+
+        <div class="about-navigation-grid">
+
+            <!-- DATASET -->
+
+            <a href="{{ url_for('dataset') }}"
+               class="about-navigation-card">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-database-fill"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Dataset
+                    </h3>
+
+                    <p>
+                        Explore agricultural records,
+                        attributes and dataset statistics.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+
+            <!-- PREPROCESSING -->
+
+            <a href="{{ url_for('preprocessing') }}"
+               class="about-navigation-card">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-funnel-fill"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Preprocessing
+                    </h3>
+
+                    <p>
+                        View the data preparation and
+                        preprocessing stage.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+
+            <!-- VISUALIZATION -->
+
+            <a href="{{ url_for('visualization') }}"
+               class="about-navigation-card">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-bar-chart-fill"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Visualization
+                    </h3>
+
+                    <p>
+                        Explore graphical analysis and
+                        agricultural data patterns.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+
+            <!-- MODELS -->
+
+            <a href="{{ url_for('models') }}"
+               class="about-navigation-card">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-cpu-fill"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        ML Models
+                    </h3>
+
+                    <p>
+                        Explore the trained regression
+                        models and their status.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+
+            <!-- PREDICTION -->
+
+            <a href="{{ url_for('prediction') }}"
+               class="about-navigation-card featured">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-stars"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Crop Prediction
+                    </h3>
+
+                    <p>
+                        Enter agricultural inputs and
+                        generate a crop yield prediction.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+
+            <!-- DASHBOARD -->
+
+            <a href="{{ url_for('dashboard') }}"
+               class="about-navigation-card">
+
+                <div class="about-navigation-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+
+                <div>
+
+                    <h3>
+                        Dashboard
+                    </h3>
+
+                    <p>
+                        View important project statistics
+                        and model information.
+                    </p>
+
+                </div>
+
+                <i class="bi bi-arrow-up-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL CALL TO ACTION
+========================================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <div class="cta-icon">
+                🌾
+            </div>
+
+
+            <div class="cta-text">
+
+                <div class="cta-label">
+                    READY TO EXPLORE?
+                </div>
+
+                <h2>
+                    Analyze Data.
+                    <span>Predict Smarter.</span>
+                </h2>
+
+                <p>
+                    Explore the agricultural dataset, understand
+                    the machine learning models and generate your
+                    crop yield prediction.
+                </p>
+
+            </div>
+
+
+            <div class="cta-buttons">
+
+                <a href="{{ url_for('dataset') }}"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-database"></i>
+
+                    Explore Dataset
+
+                </a>
+
+
+                <a href="{{ url_for('prediction') }}"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-stars"></i>
+
+                    Start Prediction
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

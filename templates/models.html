@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+
+{% block title %}Machine Learning Models - Crop Yield Prediction{% endblock %}
+
+{% block content %}
+
+<section class="page">
+
+    <!-- ===================================================== -->
+    <!-- Page Header -->
+    <!-- ===================================================== -->
+
+    <h1>Machine Learning Models</h1>
+
+    <p>
+        This section presents the machine learning models used in the
+        Crop Yield Prediction project. The preprocessed dataset is used
+        to train regression models and predict crop yield based on the
+        available agricultural features.
+    </p>
+
+
+    <!-- ===================================================== -->
+    <!-- Model Overview -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Models Used</h2>
+
+        <div class="cards">
+
+            <!-- Linear Regression -->
+
+            <div class="card">
+
+                <h3>Linear Regression</h3>
+
+                <p>
+                    Linear Regression is a supervised learning algorithm
+                    used to predict a continuous target value. It assumes
+                    a linear relationship between the input features and
+                    crop yield.
+                </p>
+
+                <p>
+                    <strong>Model File:</strong>
+                    linear_regression.pkl
+                </p>
+
+            </div>
+
+
+            <!-- Decision Tree -->
+
+            <div class="card">
+
+                <h3>Decision Tree</h3>
+
+                <p>
+                    Decision Tree Regression predicts crop yield by
+                    splitting the dataset into different branches based
+                    on feature conditions.
+                </p>
+
+                <p>
+                    <strong>Model File:</strong>
+                    decision_tree.pkl
+                </p>
+
+            </div>
+
+
+            <!-- Random Forest -->
+
+            <div class="card">
+
+                <h3>Random Forest</h3>
+
+                <p>
+                    Random Forest combines multiple decision trees to
+                    improve prediction performance and reduce the risk
+                    of overfitting.
+                </p>
+
+                <p>
+                    <strong>Model File:</strong>
+                    random_forest.pkl
+                </p>
+
+            </div>
+
+
+            <!-- Gradient Boosting -->
+
+            <div class="card">
+
+                <h3>Gradient Boosting</h3>
+
+                <p>
+                    Gradient Boosting builds a sequence of decision trees,
+                    where each new tree attempts to improve the errors
+                    made by the previous trees.
+                </p>
+
+                <p>
+                    <strong>Model File:</strong>
+                    gradient_boosting.pkl
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Model Comparison -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Model Comparison</h2>
+
+        <p>
+            The models are evaluated using regression performance metrics.
+            The comparison helps identify the model that provides the
+            most suitable crop yield predictions.
+        </p>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Model</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                    <th>Saved Model</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Linear Regression</td>
+                    <td>Regression</td>
+                    <td>Baseline prediction</td>
+                    <td>linear_regression.pkl</td>
+                </tr>
+
+                <tr>
+                    <td>Decision Tree</td>
+                    <td>Regression</td>
+                    <td>Non-linear prediction</td>
+                    <td>decision_tree.pkl</td>
+                </tr>
+
+                <tr>
+                    <td>Random Forest</td>
+                    <td>Ensemble Regression</td>
+                    <td>Improved prediction using multiple trees</td>
+                    <td>random_forest.pkl</td>
+                </tr>
+
+                <tr>
+                    <td>Gradient Boosting</td>
+                    <td>Ensemble Regression</td>
+                    <td>Sequential error correction</td>
+                    <td>gradient_boosting.pkl</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Regression Metrics -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Evaluation Metrics</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>MAE</h3>
+
+                <p>
+                    Mean Absolute Error measures the average absolute
+                    difference between the actual crop yield and the
+                    predicted crop yield.
+                </p>
+
+                <p>
+                    <strong>Lower MAE is better.</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>MSE</h3>
+
+                <p>
+                    Mean Squared Error calculates the average squared
+                    difference between actual and predicted values.
+                </p>
+
+                <p>
+                    <strong>Lower MSE is better.</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>RMSE</h3>
+
+                <p>
+                    Root Mean Squared Error is the square root of MSE
+                    and represents prediction error in the same unit
+                    as the target variable.
+                </p>
+
+                <p>
+                    <strong>Lower RMSE is better.</strong>
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>R² Score</h3>
+
+                <p>
+                    R² Score indicates how well the model explains the
+                    variation in crop yield.
+                </p>
+
+                <p>
+                    <strong>Higher R² is better.</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Model Training Workflow -->
+    <!-- ===================================================== -->
+
+    <section class="section workflow">
+
+        <h2>Model Development Workflow</h2>
+
+        <div class="flow">
+
+            <span>Raw Dataset</span>
+
+            <b>→</b>
+
+            <span>Preprocessing</span>
+
+            <b>→</b>
+
+            <span>Train Models</span>
+
+            <b>→</b>
+
+            <span>Evaluate Models</span>
+
+            <b>→</b>
+
+            <span>Select Best Model</span>
+
+            <b>→</b>
+
+            <span>Prediction</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Stored Models -->
+    <!-- ===================================================== -->
+
+    <section class="section">
+
+        <h2>Saved Machine Learning Models</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Linear Regression</h3>
+                <p>
+                    Stored as <strong>linear_regression.pkl</strong>
+                    inside the <strong>models/</strong> directory.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Decision Tree</h3>
+                <p>
+                    Stored as <strong>decision_tree.pkl</strong>
+                    inside the <strong>models/</strong> directory.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Random Forest</h3>
+                <p>
+                    Stored as <strong>random_forest.pkl</strong>
+                    inside the <strong>models/</strong> directory.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Gradient Boosting</h3>
+                <p>
+                    Stored as <strong>gradient_boosting.pkl</strong>
+                    inside the <strong>models/</strong> directory.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Scaler</h3>
+                <p>
+                    The preprocessing scaler is stored as
+                    <strong>scaler.pkl</strong> and is used to apply
+                    the same feature scaling during prediction.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================== -->
+    <!-- Navigation -->
+    <!-- ===================================================== -->
+
+    <section class="cta">
+
+        <h2>Continue to Prediction</h2>
+
+        <p>
+            After training and evaluating the models, use the prediction
+            page to enter agricultural feature values and obtain a
+            crop yield prediction.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/visualization" class="btn">
+                Previous: Visualization
+            </a>
+
+            <a href="/prediction" class="btn">
+                Next: Prediction
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+# Core web framework
+Flask==3.1.3
+Werkzeug>=3.1,<4.0
+
+# Data handling / ML inference
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+joblib>=1.3,<2.0
+
+# Configuration
+python-dotenv>=1.0,<2.0
+
+# Production WSGI server (Linux/macOS). On Windows use `waitress` instead.
+gunicorn>=22.0,<23.0
+
+# --------------------------------------------------------------
+# NOTE:
+# The trained model files in models/*.pkl were produced with a
+# specific scikit-learn version. If you see an
+# "InconsistentVersionWarning" when the app starts, either:
+#   1) install the exact scikit-learn version used to train the
+#      models (check with `python -c "import sklearn; print(sklearn.__version__)"`
+#      in the training environment), or
+#   2) re-run src/final_preprocess_M2.py and src/train_models_M3.py
+#      to regenerate models/*.pkl against the scikit-learn version
+#      pinned above.
+# --------------------------------------------------------------

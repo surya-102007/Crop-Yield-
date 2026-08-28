@@ -1,0 +1,814 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dataset - Crop Yield Prediction System
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================= -->
+<!-- PAGE HEADER -->
+<!-- ========================================================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>Crop Yield Dataset</h1>
+
+        <p>
+            Explore the structure, attributes and quality of the
+            agricultural crop yield dataset.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATASET OVERVIEW -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Dataset Overview
+        </h2>
+
+        <p class="section-text">
+
+            The dataset contains agricultural information that can
+            be used to analyze and predict crop yield. The dataset
+            is processed through several stages before being used
+            for Machine Learning.
+
+        </p>
+
+
+        <div class="stats-grid">
+
+            <!-- TOTAL RECORDS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <h3>
+                    {% if rows is defined %}
+                        {{ rows }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </h3>
+
+                <p>
+                    Total Records
+                </p>
+
+            </div>
+
+
+            <!-- TOTAL ATTRIBUTES -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📋
+                </div>
+
+                <h3>
+
+                    {% if columns_count is defined %}
+
+                        {{ columns_count }}
+
+                    {% elif columns is defined %}
+
+                        {{ columns|length }}
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </h3>
+
+                <p>
+                    Total Attributes
+                </p>
+
+            </div>
+
+
+            <!-- TARGET -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Crop Yield
+                </h3>
+
+                <p>
+                    Prediction Target
+                </p>
+
+            </div>
+
+
+            <!-- DOMAIN -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🌾
+                </div>
+
+                <h3>
+                    Agricultural
+                </h3>
+
+                <p>
+                    Dataset Domain
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATASET FILES -->
+<!-- ========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Dataset Files
+        </h2>
+
+        <div class="dataset-file-grid">
+
+
+            <!-- RAW DATASET -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    📄
+                </div>
+
+                <h3>
+                    crop_yield_raw.csv
+                </h3>
+
+                <p>
+                    Original dataset used as the starting point
+                    for dataset understanding and preprocessing.
+                </p>
+
+                <span class="file-status">
+                    Raw Dataset
+                </span>
+
+            </div>
+
+
+            <!-- MEAN -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    🧹
+                </div>
+
+                <h3>
+                    crop_yield_clean_mean.csv
+                </h3>
+
+                <p>
+                    Dataset after handling missing numerical values
+                    using mean-based imputation.
+                </p>
+
+                <span class="file-status">
+                    Mean Imputation
+                </span>
+
+            </div>
+
+
+            <!-- MEDIAN -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    🧹
+                </div>
+
+                <h3>
+                    crop_yield_clean_median.csv
+                </h3>
+
+                <p>
+                    Dataset after handling missing values using
+                    median-based imputation.
+                </p>
+
+                <span class="file-status">
+                    Median Imputation
+                </span>
+
+            </div>
+
+
+            <!-- MODE -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    🧹
+                </div>
+
+                <h3>
+                    crop_yield_clean_mode.csv
+                </h3>
+
+                <p>
+                    Dataset after handling missing values using
+                    mode-based imputation.
+                </p>
+
+                <span class="file-status">
+                    Mode Imputation
+                </span>
+
+            </div>
+
+
+            <!-- ENCODING -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    Encoding Datasets
+                </h3>
+
+                <p>
+                    Encoded versions of the dataset prepared using
+                    different categorical data transformation methods.
+                </p>
+
+                <span class="file-status">
+                    Data Transformation
+                </span>
+
+            </div>
+
+
+            <!-- FINAL DATASET -->
+
+            <div class="dataset-file-card">
+
+                <div class="file-icon">
+                    📈
+                </div>
+
+                <h3>
+                    crop_yield_final_preprocess.csv
+                </h3>
+
+                <p>
+                    Final preprocessed dataset prepared for
+                    Machine Learning model training.
+                </p>
+
+                <span class="file-status">
+                    Final Dataset
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATASET ATTRIBUTES -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Dataset Attributes
+        </h2>
+
+        <p class="section-text">
+
+            The following table displays the attributes available
+            in the dataset along with their data types.
+
+        </p>
+
+
+        <div class="table-container">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Attribute
+                        </th>
+
+                        <th>
+                            Data Type
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% if column_info is defined and column_info %}
+
+                        {% for column in column_info %}
+
+                        <tr>
+
+                            <td>
+                                {{ loop.index }}
+                            </td>
+
+                            <td>
+                                {{ column.name }}
+                            </td>
+
+                            <td>
+                                {{ column.dtype }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    {% elif columns is defined and columns %}
+
+                        {% for column in columns %}
+
+                        <tr>
+
+                            <td>
+                                {{ loop.index }}
+                            </td>
+
+                            <td>
+                                {{ column }}
+                            </td>
+
+                            <td>
+                                Available in Dataset
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="3">
+
+                                Dataset attributes will appear here
+                                after connecting this page with the
+                                Flask backend.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATASET PREVIEW -->
+<!-- ========================================================= -->
+
+<section class="features-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Dataset Preview
+        </h2>
+
+        <p class="section-text">
+
+            The table below displays sample records from the
+            dataset to verify that the dataset has been loaded
+            correctly.
+
+        </p>
+
+
+        <div class="table-container">
+
+            <table class="data-table preview-table">
+
+                {% if dataset is defined and dataset %}
+
+                    <thead>
+
+                        <tr>
+
+                            {% for column in dataset[0].keys() %}
+
+                            <th>
+                                {{ column }}
+                            </th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in dataset %}
+
+                        <tr>
+
+                            {% for value in row.values() %}
+
+                            <td>
+                                {{ value }}
+                            </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+
+                {% else %}
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Dataset Preview
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                Dataset preview will appear here
+                                after connecting the Flask backend.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                {% endif %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATA QUALITY -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Data Quality Information
+        </h2>
+
+
+        <div class="info-grid">
+
+
+            <!-- MISSING VALUES -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Missing Values
+                </h3>
+
+                <p>
+
+                    Missing values are identified during the
+                    dataset analysis stage. Different imputation
+                    techniques are implemented during preprocessing.
+
+                </p>
+
+            </div>
+
+
+            <!-- DUPLICATES -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    ♻️
+                </div>
+
+                <h3>
+                    Duplicate Records
+                </h3>
+
+                <p>
+
+                    Duplicate rows are checked during the initial
+                    dataset analysis to improve the quality of
+                    data used for Machine Learning.
+
+                </p>
+
+            </div>
+
+
+            <!-- CATEGORICAL -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    🔢
+                </div>
+
+                <h3>
+                    Categorical Data
+                </h3>
+
+                <p>
+
+                    Categorical attributes are transformed using
+                    appropriate encoding techniques before
+                    model training.
+
+                </p>
+
+            </div>
+
+
+            <!-- NUMERICAL -->
+
+            <div class="info-card">
+
+                <div class="feature-icon">
+                    📏
+                </div>
+
+                <h3>
+                    Numerical Scaling
+                </h3>
+
+                <p>
+
+                    Numerical attributes can be scaled or
+                    normalized so that they are suitable for
+                    Machine Learning algorithms.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DATA PROCESSING PIPELINE -->
+<!-- ========================================================= -->
+
+<section class="workflow-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Dataset Processing Pipeline
+        </h2>
+
+
+        <div class="workflow">
+
+
+            <div class="workflow-step">
+
+                <span>
+                    1
+                </span>
+
+                <h3>
+                    Raw Data
+                </h3>
+
+                <p>
+                    Load the original crop yield dataset.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    2
+                </span>
+
+                <h3>
+                    Missing Values
+                </h3>
+
+                <p>
+                    Identify and handle missing data.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    3
+                </span>
+
+                <h3>
+                    Encoding
+                </h3>
+
+                <p>
+                    Transform categorical features.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    4
+                </span>
+
+                <h3>
+                    Scaling
+                </h3>
+
+                <p>
+                    Scale numerical features where required.
+                </p>
+
+            </div>
+
+
+            <div class="workflow-arrow">
+                →
+            </div>
+
+
+            <div class="workflow-step">
+
+                <span>
+                    5
+                </span>
+
+                <h3>
+                    Final Dataset
+                </h3>
+
+                <p>
+                    Prepare data for Machine Learning.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- NAVIGATION / CTA -->
+<!-- ========================================================= -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2>
+            Continue to Data Preprocessing
+        </h2>
+
+        <p>
+            Learn how missing values, categorical attributes
+            and numerical features are transformed before
+            Machine Learning.
+        </p>
+
+        <a href="{{ url_for('preprocessing') }}"
+           class="btn btn-primary">
+
+            ⚙️ View Preprocessing
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
